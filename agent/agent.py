@@ -2397,6 +2397,7 @@ async def receive_loop(
 def open_agent_socket(url: str):
     return websockets.connect(
         url,
+        open_timeout=30,
         ping_interval=20,
         ping_timeout=20,
         max_size=16 * 1024 * 1024,
